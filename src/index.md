@@ -1,5 +1,5 @@
 ---
-title: Omarchy ER Triage Wait-Time Monitor
+title:  ER Triage Wait-Time Monitor
 ---
 
 # Omarchy ER Triage Wait-Time Monitor
