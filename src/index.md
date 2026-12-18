@@ -2,7 +2,7 @@
 title:  ER Triage Wait-Time Monitor
 ---
 
-# Omarchy ER Triage Wait-Time Monitor
+# ER Triage Wait-Time Monitor
 
 A digital health plugin prototype designed to track Emergency Department doctor-to-patient wait times by triage category against a 15-minute urgent response target.
 
