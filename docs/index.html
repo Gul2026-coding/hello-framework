@@ -55,7 +55,7 @@
 
 import {define} from "./_observablehq/client.4602a63e.js";
 
-define({id: "3d246a43", inputs: ["display","Plot"], outputs: ["triageData"], body: (display,Plot) => {
+define({id: "c85ee57f", inputs: ["display","Plot"], outputs: ["triageData"], body: (display,Plot) => {
 const triageData = [
   {level: "Red (Immediate)", waitMin: 4, patients: 12},
   {level: "Orange (Very Urgent)", waitMin: 18, patients: 27},
@@ -66,21 +66,34 @@ const triageData = [
 display(Plot.plot({
   title: "ER Average Wait Time by Triage Category",
   subtitle: "Red dashed line marks the 15-minute urgent clinical target",
-  marginLeft: 145,
-  x: {grid: true, label: "Average Wait Time (minutes)"},
-  y: {label: null},
+  height: 360,
+  marginBottom: 60,
+  y: {grid: true, label: "Average Wait Time (minutes)"},
+  x: {label: null},
   marks: [
-    Plot.ruleX([15], {stroke: "#dc2626", strokeDasharray: "4,4", strokeWidth: 2}),
-    Plot.barX(triageData, {
-      x: "waitMin",
-      y: "level",
+    Plot.ruleY([15], {stroke: "#dc2626", strokeDasharray: "4,4", strokeWidth: 2}),
+    Plot.ruleX(triageData, {
+      x: "level",
+      y1: 0,
+      y2: "waitMin",
+      stroke: d => d.level.startsWith("Red") ? "#dc2626" :
+                   d.level.startsWith("Orange") ? "#f97316" :
+                   d.level.startsWith("Yellow") ? "#eab308" : "#16a34a",
+      strokeWidth: 3
+    }),
+    Plot.dot(triageData, {
+      x: "level",
+      y: "waitMin",
+      r: 9,
       fill: d => d.level.startsWith("Red") ? "#dc2626" :
                  d.level.startsWith("Orange") ? "#f97316" :
                  d.level.startsWith("Yellow") ? "#eab308" : "#16a34a",
       tip: true
-    })
+    }),
+    Plot.text(triageData, {x: "level", y: "waitMin", text: d => `${d.waitMin}m`, dy: -16}),
+    Plot.ruleY([0])
   ]
-}));
+}))
 return {triageData};
 }});
 
@@ -112,12 +125,12 @@ display(Inputs.table(triageData, {
 <h1 id="er-triage-wait-time-monitor" tabindex="-1"><a class="observablehq-header-anchor" href="#er-triage-wait-time-monitor">ER Triage Wait-Time Monitor</a></h1>
 <p>A digital health plugin prototype designed to track Emergency Department doctor-to-patient wait times by triage category against a 15-minute urgent response target.</p>
 <h2 id="wait-time-performance-vs-15-minute-target" tabindex="-1"><a class="observablehq-header-anchor" href="#wait-time-performance-vs-15-minute-target">Wait-Time Performance vs. 15-Minute Target</a></h2>
-<div class="observablehq observablehq--block"><!--:3d246a43:--></div>
+<div class="observablehq observablehq--block"><!--:c85ee57f:--></div>
 <h2 id="triage-cohort-summary" tabindex="-1"><a class="observablehq-header-anchor" href="#triage-cohort-summary">Triage Cohort Summary</a></h2>
 <div class="observablehq observablehq--block"><!--:9af911fa:--></div>
 </main>
 <footer id="observablehq-footer">
-<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-18T23:29:13">Dec 18, 2026</a>.</div>
+<div>Built with <a href="https://observablehq.com/" target="_blank" rel="noopener noreferrer">Observable</a> on <a title="2026-12-18T23:40:27">Dec 18, 2026</a>.</div>
 </footer>
 </div>
 </body>

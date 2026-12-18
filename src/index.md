@@ -19,21 +19,34 @@ const triageData = [
 display(Plot.plot({
   title: "ER Average Wait Time by Triage Category",
   subtitle: "Red dashed line marks the 15-minute urgent clinical target",
-  marginLeft: 145,
-  x: {grid: true, label: "Average Wait Time (minutes)"},
-  y: {label: null},
+  height: 360,
+  marginBottom: 60,
+  y: {grid: true, label: "Average Wait Time (minutes)"},
+  x: {label: null},
   marks: [
-    Plot.ruleX([15], {stroke: "#dc2626", strokeDasharray: "4,4", strokeWidth: 2}),
-    Plot.barX(triageData, {
-      x: "waitMin",
-      y: "level",
+    Plot.ruleY([15], {stroke: "#dc2626", strokeDasharray: "4,4", strokeWidth: 2}),
+    Plot.ruleX(triageData, {
+      x: "level",
+      y1: 0,
+      y2: "waitMin",
+      stroke: d => d.level.startsWith("Red") ? "#dc2626" :
+                   d.level.startsWith("Orange") ? "#f97316" :
+                   d.level.startsWith("Yellow") ? "#eab308" : "#16a34a",
+      strokeWidth: 3
+    }),
+    Plot.dot(triageData, {
+      x: "level",
+      y: "waitMin",
+      r: 9,
       fill: d => d.level.startsWith("Red") ? "#dc2626" :
                  d.level.startsWith("Orange") ? "#f97316" :
                  d.level.startsWith("Yellow") ? "#eab308" : "#16a34a",
       tip: true
-    })
+    }),
+    Plot.text(triageData, {x: "level", y: "waitMin", text: d => `${d.waitMin}m`, dy: -16}),
+    Plot.ruleY([0])
   ]
-}));
+}))
 ```
 
 ## Triage Cohort Summary
